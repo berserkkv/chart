@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive EMA Bands — Binance Futures</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <h1>Adaptive EMA Bands</h1>
+      </div>
+
+      <div class="controls">
+        <label>
+          Symbol
+          <select id="symbol-select">
+            <option value="BTCUSDT">BTCUSDT</option>
+            <option value="ETHUSDT">ETHUSDT</option>
+            <option value="SOLUSDT">SOLUSDT</option>
+            <option value="BNBUSDT">BNBUSDT</option>
+          </select>
+        </label>
+
+        <div class="tf-group" id="interval-group">
+          <button type="button" data-interval="1h">1H</button>
+          <button type="button" data-interval="4h" class="active">4H</button>
+          <button type="button" data-interval="6h">6H</button>
+          <button type="button" data-interval="12h">12H</button>
+          <button type="button" data-interval="1d">1D</button>
+        </div>
+
+        <button type="button" id="sync-btn" class="sync-btn">Sync</button>
+      </div>
+
+      <div class="status" id="status">Loading…</div>
+    </header>
+
+    <main class="chart-wrap">
+      <div id="chart"></div>
+      <div class="legend">
+        <span class="legend-item ema">Base EMA</span>
+        <span class="legend-item bottom">Bottom Band</span>
+        <span class="legend-item top">Top Band</span>
+        <span class="legend-item oversold">Oversold Zone</span>
+        <span class="legend-item overbought">Overbought Zone</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
