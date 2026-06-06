@@ -138,10 +138,247 @@ select {
   text-align: right;
 }
 
+.main-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
 .chart-wrap {
   position: relative;
   flex: 1;
+  min-width: 0;
   min-height: 0;
+}
+
+.backtest-panel {
+  width: 340px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.panel-header {
+  padding: 1rem 1rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.panel-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.panel-section {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.strategy-rules {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.strategy-rules li {
+  margin-bottom: 0.35rem;
+}
+
+.ratio-inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ratio-inputs label {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.ratio-inputs input {
+  width: 72px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.capital-label input {
+  width: 100px;
+}
+
+.ratio-sep {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 0.4rem;
+}
+
+.backtest-btn {
+  margin: 0 1rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backtest-btn:hover {
+  filter: brightness(1.1);
+}
+
+.backtest-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.backtest-status {
+  margin: 0 1rem 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  border: 1px solid var(--border);
+}
+
+.backtest-status.idle {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.backtest-status.running {
+  background: rgba(41, 98, 255, 0.12);
+  color: #7aa2ff;
+  border-color: rgba(41, 98, 255, 0.35);
+  animation: pulse-status 1.2s ease-in-out infinite;
+}
+
+.backtest-status.done {
+  background: rgba(38, 166, 154, 0.12);
+  color: #26a69a;
+  border-color: rgba(38, 166, 154, 0.35);
+}
+
+.backtest-status.error {
+  background: rgba(239, 83, 80, 0.12);
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.35);
+}
+
+@keyframes pulse-status {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.stats-grid.pending {
+  opacity: 0.45;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-value {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.stat-value.positive { color: #26a69a; }
+.stat-value.negative { color: #ef5350; }
+
+.equity-chart {
+  height: 120px;
+  width: 100%;
+}
+
+.trades-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trades-table-wrap {
+  overflow: auto;
+  max-height: 280px;
+}
+
+.trades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+
+.trades-table th,
+.trades-table td {
+  text-align: left;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.trades-table th {
+  color: var(--muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.trades-table .long { color: #26a69a; }
+.trades-table .short { color: #ef5350; }
+.trades-table .win { color: #26a69a; }
+.trades-table .loss { color: #ef5350; }
+
+.muted {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 #chart {

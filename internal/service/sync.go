@@ -8,6 +8,7 @@ import (
 	"sync"
 	"time"
 
+	"chart/internal/backtest"
 	"chart/internal/binance"
 	"chart/internal/cache"
 	"chart/internal/indicator"
@@ -118,6 +119,33 @@ func (s *ChartService) GetChart(ctx context.Context, symbol string, interval typ
 		Bands:    bands,
 		SyncedAt: time.Now().UnixMilli(),
 	}, nil
+}
+
+// RunBacktest syncs data and simulates the band-reversal strategy.
+func (s *ChartService) RunBacktest(ctx context.Context, params types.BacktestParams) (types.BacktestResult, error) {
+	symbol := strings.ToUpper(params.Symbol)
+	if symbol == "" {
+		symbol = "BTCUSDT"
+	}
+	if !params.Interval.Valid() {
+		return types.BacktestResult{}, fmt.Errorf("unsupported interval %q", params.Interval)
+	}
+
+	chart, err := s.GetChart(ctx, symbol, params.Interval)
+	if err != nil {
+		return types.BacktestResult{}, err
+	}
+
+	result := backtest.RunBandReversal(
+		chart.Candles,
+		chart.Bands,
+		params.RewardRatio,
+		params.RiskRatio,
+		params.InitialCapital,
+	)
+	result.Symbol = chart.Symbol
+	result.Interval = chart.Interval
+	return result, nil
 }
 
 // Warmup pre-syncs default symbols on startup.

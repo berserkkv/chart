@@ -40,18 +40,89 @@
       <div class="status" id="status">Loading…</div>
     </header>
 
-    <main class="chart-wrap">
-      <div id="chart"></div>
-      <div class="legend">
-        <span class="legend-item ema">Base EMA</span>
-        <span class="legend-item bottom">Bottom Band</span>
-        <span class="legend-item top">Top Band</span>
-        <span class="legend-item oversold">Oversold Zone</span>
-        <span class="legend-item overbought">Overbought Zone</span>
-      </div>
-    </main>
+    <div class="main-content">
+      <main class="chart-wrap">
+        <div id="chart"></div>
+        <div class="legend">
+          <span class="legend-item ema">Base EMA</span>
+          <span class="legend-item bottom">Bottom Band</span>
+          <span class="legend-item top">Top Band</span>
+          <span class="legend-item oversold">Oversold Zone</span>
+          <span class="legend-item overbought">Overbought Zone</span>
+        </div>
+      </main>
+
+      <aside class="backtest-panel" id="backtest-panel">
+        <div class="panel-header">
+          <h2>Backtest</h2>
+          <p class="panel-desc">Band reversal · long &amp; short</p>
+        </div>
+
+        <div class="panel-section">
+          <h3>Strategy</h3>
+          <ul class="strategy-rules">
+            <li><strong>Long:</strong> price touches/goes under bottom band, next candle closes above bottom.</li>
+            <li><strong>Short:</strong> price touches/goes above top band, next candle closes below top.</li>
+            <li>SL at setup candle extreme · TP at reward:risk ratio.</li>
+          </ul>
+        </div>
+
+        <div class="panel-section ratio-inputs">
+          <label>
+            Reward
+            <input type="number" id="reward-input" value="5" min="0.1" step="0.1" />
+          </label>
+          <span class="ratio-sep">:</span>
+          <label>
+            Risk
+            <input type="number" id="risk-input" value="2" min="0.1" step="0.1" />
+          </label>
+          <label class="capital-label">
+            Capital
+            <input type="number" id="capital-input" value="10000" min="100" step="100" />
+          </label>
+        </div>
+
+        <button type="button" id="backtest-btn" class="backtest-btn">Run Backtest</button>
+        <div id="backtest-status" class="backtest-status idle">Ready — press Run Backtest</div>
+
+        <div class="panel-section stats-grid" id="stats-grid">
+          <div class="stat"><span class="stat-label">Trades</span><span class="stat-value" id="stat-trades">—</span></div>
+          <div class="stat"><span class="stat-label">Win Rate</span><span class="stat-value" id="stat-winrate">—</span></div>
+          <div class="stat"><span class="stat-label">Net R</span><span class="stat-value" id="stat-netr">—</span></div>
+          <div class="stat"><span class="stat-label">Return</span><span class="stat-value" id="stat-return">—</span></div>
+          <div class="stat"><span class="stat-label">Profit Factor</span><span class="stat-value" id="stat-pf">—</span></div>
+          <div class="stat"><span class="stat-label">Max DD</span><span class="stat-value" id="stat-dd">—</span></div>
+          <div class="stat"><span class="stat-label">Long / Short</span><span class="stat-value" id="stat-sides">—</span></div>
+          <div class="stat"><span class="stat-label">Avg Win / Loss R</span><span class="stat-value" id="stat-avg">—</span></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Equity Curve</h3>
+          <div id="equity-chart" class="equity-chart"></div>
+        </div>
+
+        <div class="panel-section trades-section">
+          <h3>Trades <span id="trades-count" class="muted"></span></h3>
+          <div class="trades-table-wrap">
+            <table class="trades-table" id="trades-table">
+              <thead>
+                <tr>
+                  <th>Side</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>R</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="trades-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>
